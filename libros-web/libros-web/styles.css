@@ -1,0 +1,451 @@
+/* ============================================================
+   LIBRERÍA DEL ALMA — Estilos con efecto flip
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep:     #080810;
+  --bg-card:     #0f0f1a;
+  --bg-surface:  #14141f;
+  --gold:        #d4a853;
+  --gold-light:  #f0c878;
+  --gold-dim:    #8a6929;
+  --text-prime:  #f0ede6;
+  --text-muted:  #9a9080;
+  --text-faint:  #4a4540;
+  --border:      rgba(212,168,83,0.15);
+  --border-soft: rgba(255,255,255,0.06);
+  --radius:      12px;
+  --radius-lg:   20px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-prime);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+#particles {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: rgba(8,8,16,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700; color: var(--gold);
+}
+.nav-links { list-style: none; display: flex; gap: 2.5rem; }
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* HERO */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden; padding: 6rem 2rem 4rem;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, #1a1030 0%, var(--bg-deep) 70%);
+}
+.hero-noise {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+.hero-tag {
+  font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.25em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.3s forwards;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 900; line-height: 1.05;
+  color: var(--text-prime); margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.5s forwards;
+}
+.hero-title em { color: var(--gold); font-style: italic; }
+.hero-subtitle {
+  font-size: 1.3rem; color: var(--text-muted); font-weight: 300;
+  line-height: 1.8; margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.7s forwards;
+}
+.hero-cta {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards;
+}
+.btn-primary {
+  display: inline-block; padding: 0.9rem 2.5rem;
+  background: var(--gold); color: #080810;
+  font-family: 'DM Mono', monospace; font-size: 0.82rem;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  border-radius: 4px; transition: all 0.25s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,168,83,0.35); }
+.btn-ghost {
+  display: inline-block; padding: 0.9rem 2.5rem;
+  border: 1px solid var(--border); color: var(--text-muted);
+  font-family: 'DM Mono', monospace; font-size: 0.82rem;
+  letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+  border-radius: 4px; transition: all 0.25s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.hero-scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 2;
+  opacity: 0; animation: fadeIn 1s ease 1.5s forwards;
+}
+.hero-scroll-hint span { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-faint); }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold-dim), transparent); animation: scrollPulse 2s ease infinite; }
+.floating-books { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.fb { position: absolute; font-size: 3rem; opacity: 0.08; filter: blur(1px); }
+.fb1 { top: 15%; left: 8%;  animation: float1 7s ease-in-out infinite; }
+.fb2 { top: 25%; right: 7%; animation: float2 9s ease-in-out infinite; }
+.fb3 { bottom: 20%; left: 12%; animation: float1 8s ease-in-out infinite 1s; }
+.fb4 { bottom: 30%; right: 10%; animation: float2 6s ease-in-out infinite 2s; }
+
+/* STATS */
+.stats-bar {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center; gap: 3rem;
+  padding: 2.5rem; background: var(--bg-surface);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.stat { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+.stat-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-faint); }
+.stat-divider { color: var(--gold-dim); font-size: 0.8rem; opacity: 0.5; }
+
+/* FLIP HINT */
+.flip-hint {
+  position: relative; z-index: 1;
+  text-align: center; padding: 1.2rem;
+  background: rgba(212,168,83,0.05);
+  border-bottom: 1px solid var(--border);
+}
+.flip-hint span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.1em;
+  color: var(--gold-dim); text-transform: uppercase;
+}
+
+/* SECTION HEADERS */
+.section-header { text-align: center; margin-bottom: 3.5rem; }
+.section-tag { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; color: var(--text-prime); margin-bottom: 0.8rem; line-height: 1.2; }
+.section-desc { font-size: 1.15rem; color: var(--text-muted); font-weight: 300; font-style: italic; }
+
+/* CATÁLOGO */
+.catalogo { position: relative; z-index: 1; padding: 6rem 3rem; max-width: 1400px; margin: 0 auto; }
+
+/* FILTROS */
+.filters { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+.filter-btn {
+  padding: 0.5rem 1.5rem; background: transparent; border: 1px solid var(--border);
+  color: var(--text-muted); font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; border-radius: 4px; transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--gold); border-color: var(--gold); color: #080810; }
+
+/* ============================================================
+   FLIP CARD SYSTEM
+   ============================================================ */
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Wrapper — establece el contexto 3D */
+.book-card {
+  height: 520px;
+  perspective: 1000px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.book-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.book-card.hidden { display: none; }
+
+/* Inner — el que rota */
+.card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+  border-radius: var(--radius-lg);
+}
+
+/* Al activar el flip */
+.book-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Cara frontal y trasera — base compartida */
+.card-front,
+.card-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* CARA FRONTAL */
+.card-front {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  display: flex; flex-direction: column;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.book-card:hover .card-front {
+  border-color: var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,168,83,0.08);
+}
+
+/* Portada */
+.book-cover {
+  position: relative; height: 240px;
+  background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
+  overflow: hidden; flex-shrink: 0;
+}
+.cover-texture {
+  position: absolute; inset: 0; opacity: 0.6;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+.book-spine {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 14px; background: rgba(0,0,0,0.35);
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.cover-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.5rem 2rem; text-align: center; z-index: 2;
+}
+.cover-icon { font-size: 2.2rem; margin-bottom: 0.4rem; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5)); }
+.cover-num { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 0.3rem; }
+.cover-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.95); line-height: 1.3; text-shadow: 0 2px 10px rgba(0,0,0,0.6); margin-bottom: 0.4rem; }
+.cover-author { font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-style: italic; color: rgba(255,255,255,0.55); }
+
+/* Badge "toca para leer" */
+.flip-badge {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0.5rem; text-align: center;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  font-family: 'DM Mono', monospace; font-size: 0.65rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(212,168,83,0.7);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.book-card:hover .flip-badge {
+  transform: translateY(0);
+}
+
+/* Info parte baja de la cara frontal */
+.book-info {
+  padding: 1.2rem 1.4rem; flex: 1;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.book-tag {
+  display: inline-block; padding: 0.2rem 0.7rem;
+  background: rgba(212,168,83,0.08); border: 1px solid rgba(212,168,83,0.2);
+  border-radius: 50px; font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold-dim); margin-bottom: 0.6rem;
+  align-self: flex-start;
+}
+.book-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--text-prime); line-height: 1.3; margin-bottom: 0.25rem; }
+.book-author { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-style: italic; color: var(--gold-dim); margin-bottom: 0.5rem; }
+.book-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 0.6rem; border-top: 1px solid var(--border-soft); margin-top: auto; }
+.book-pages { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--text-faint); }
+.book-rating { font-size: 0.78rem; letter-spacing: 0.05em; color: var(--gold); }
+
+/* ── CARA TRASERA ─────────────────────────────────────────── */
+.card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, var(--c1) 0%, color-mix(in srgb, var(--c2) 30%, #080810) 100%);
+  display: flex; flex-direction: column;
+  padding: 1.8rem; border: 1px solid rgba(255,255,255,0.1);
+  position: relative; overflow: hidden;
+}
+
+/* fondo decorativo del reverso */
+.card-back::before {
+  content: '""';
+  position: absolute; top: -20px; right: -20px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(212,168,83,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.card-back::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, transparent, var(--c2), transparent);
+  opacity: 0.4;
+}
+
+.back-header { margin-bottom: 0.8rem; }
+.back-tag {
+  display: inline-block; padding: 0.15rem 0.6rem;
+  background: rgba(212,168,83,0.12); border: 1px solid rgba(212,168,83,0.25);
+  border-radius: 50px; font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold-dim); margin-bottom: 0.5rem;
+}
+.back-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: rgba(255,255,255,0.95); line-height: 1.25;
+  margin-bottom: 0.2rem;
+}
+.back-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem; font-style: italic;
+  color: rgba(255,255,255,0.45);
+}
+
+.back-divider {
+  width: 40px; height: 1px;
+  background: linear-gradient(to right, var(--gold-dim), transparent);
+  margin: 0.8rem 0;
+}
+
+.back-summary {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; line-height: 1.72;
+  color: rgba(240,237,230,0.82);
+  flex: 1; overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212,168,83,0.2) transparent;
+}
+.back-summary em { color: var(--gold-light); font-style: italic; }
+
+.back-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+.back-tags span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.08em;
+  color: rgba(212,168,83,0.55);
+  background: rgba(212,168,83,0.06);
+  border: 1px solid rgba(212,168,83,0.12);
+  padding: 0.15rem 0.5rem; border-radius: 4px;
+}
+
+.back-close {
+  margin-top: 1rem;
+  padding: 0.55rem 1.2rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; border-radius: 4px; align-self: flex-start;
+  transition: all 0.2s;
+}
+.back-close:hover {
+  background: rgba(212,168,83,0.12);
+  border-color: rgba(212,168,83,0.3);
+  color: var(--gold);
+}
+
+/* AUTORES */
+.autores { position: relative; z-index: 1; padding: 6rem 3rem; background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.autores .section-header { max-width: 600px; margin: 0 auto 3.5rem; }
+.authors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+.author-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 2rem; text-align: center; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s; }
+.author-card.visible { opacity: 1 !important; transform: translateY(0) !important; }
+.author-card:hover { border-color: var(--border); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.author-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--av, #6a0dad) 0%, rgba(0,0,0,0.5) 100%); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: rgba(255,255,255,0.9); margin: 0 auto 1rem; border: 2px solid var(--border); }
+.author-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--text-prime); margin-bottom: 0.5rem; }
+.author-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+.author-books { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); }
+
+/* COLECCIONES */
+.colecciones { position: relative; z-index: 1; padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+.collections-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.collection-card { padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-soft); transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+.collection-card::before { content: ''; position: absolute; inset: 0; opacity: 0.04; transition: opacity 0.3s; }
+.collection-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.5); }
+.collection-card:hover::before { opacity: 0.07; }
+.collection-mental { background: linear-gradient(135deg, #1a0a2e 0%, #0f0f1a 100%); }
+.collection-mental::before { background: radial-gradient(circle at 30% 50%, #6a0dad, transparent); }
+.collection-amor { background: linear-gradient(135deg, #1a0808 0%, #0f0f1a 100%); }
+.collection-amor::before { background: radial-gradient(circle at 30% 50%, #8b0000, transparent); }
+.collection-crecimiento { background: linear-gradient(135deg, #0a1a0a 0%, #0f0f1a 100%); }
+.collection-crecimiento::before { background: radial-gradient(circle at 30% 50%, #1a5c2a, transparent); }
+.col-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.col-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--text-prime); margin-bottom: 0.75rem; }
+.col-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+.col-count { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.col-authors { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: var(--text-faint); font-style: italic; }
+
+/* QUOTE */
+.quote-section { position: relative; z-index: 1; padding: 6rem 2rem; text-align: center; overflow: hidden; background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.quote-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(212,168,83,0.05), transparent); }
+.big-quote { position: relative; z-index: 1; font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3.2rem); font-weight: 400; font-style: italic; color: var(--text-prime); line-height: 1.4; max-width: 800px; margin: 0 auto; }
+.big-quote em { color: var(--gold); }
+.quote-mark { font-size: 1.2em; color: var(--gold-dim); line-height: 0; vertical-align: -0.2em; }
+
+/* FOOTER */
+.footer { position: relative; z-index: 1; padding: 3rem 2rem; text-align: center; background: var(--bg-card); }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+.footer-tagline { font-size: 0.95rem; font-style: italic; color: var(--text-muted); margin-bottom: 1.5rem; }
+.footer-divider { color: var(--gold-dim); letter-spacing: 0.5em; margin-bottom: 1rem; opacity: 0.4; }
+.footer-copy { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); }
+
+/* ANIMACIONES */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float1 { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+@keyframes float2 { 0%, 100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(-15px) rotate(-3deg); } }
+@keyframes scrollPulse { 0% { opacity: 0; height: 0; } 50% { opacity: 1; height: 40px; } 100% { opacity: 0; height: 40px; transform: translateY(10px); } }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .catalogo, .autores, .colecciones { padding: 4rem 1.5rem; }
+  .stats-bar { gap: 1.5rem; padding: 2rem 1rem; }
+  .stat-divider { display: none; }
+  .books-grid { grid-template-columns: 1fr; }
+  .book-card { height: 560px; }
+}
+@media (max-width: 480px) {
+  .hero-cta { flex-direction: column; align-items: center; }
+  .hero-subtitle { font-size: 1.1rem; }
+}

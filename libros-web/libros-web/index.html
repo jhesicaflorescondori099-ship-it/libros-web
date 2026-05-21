@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Librería del Alma — Libros que sanan</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <div class="hero-noise"></div>
+    <nav class="navbar">
+      <div class="nav-logo">📖 Librería del Alma</div>
+      <ul class="nav-links">
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#autores">Autores</a></li>
+        <li><a href="#colecciones">Colecciones</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-tag">✦ Libros que sanan ✦</div>
+      <h1 class="hero-title">Palabras que<br /><em>tocan el alma</em></h1>
+      <p class="hero-subtitle">Una colección cuidada de libros sobre salud mental, amor, desamor<br />y todo lo que nos hace profundamente humanos.</p>
+      <div class="hero-cta">
+        <a href="#catalogo" class="btn-primary">Explorar Catálogo</a>
+        <a href="#autores" class="btn-ghost">Conocer Autores</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Desplaza para descubrir</span>
+      <div class="scroll-line"></div>
+    </div>
+    <div class="floating-books">
+      <div class="fb fb1">📕</div>
+      <div class="fb fb2">📗</div>
+      <div class="fb fb3">📘</div>
+      <div class="fb fb4">📙</div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats-bar">
+    <div class="stat"><span class="stat-num">11</span><span class="stat-label">Títulos</span></div>
+    <div class="stat-divider">✦</div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Autores</span></div>
+    <div class="stat-divider">✦</div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Colecciones</span></div>
+    <div class="stat-divider">✦</div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Emociones</span></div>
+  </section>
+
+  <!-- HINT -->
+  <div class="flip-hint">
+    <span>💡 Haz clic en cualquier libro para leer su resumen</span>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <section class="catalogo" id="catalogo">
+    <div class="section-header">
+      <div class="section-tag">— Catálogo Completo —</div>
+      <h2 class="section-title">Todos los Libros</h2>
+      <p class="section-desc">Historias que te encuentran justo cuando las necesitas</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="salud-mental">Salud Mental</button>
+      <button class="filter-btn" data-filter="amor">Amor & Desamor</button>
+      <button class="filter-btn" data-filter="crecimiento">Crecimiento</button>
+    </div>
+
+    <div class="books-grid" id="booksGrid">
+
+      <!-- ── LIBRO 1 ── -->
+      <article class="book-card" data-category="salud-mental" data-delay="0">
+        <div class="card-inner">
+          <!-- FRENTE -->
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#1a0a2e;--c2:#6a0dad;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🧠</div>
+                <div class="cover-num">Vol. 1</div>
+                <h3 class="cover-title">Una Vida Sin Salud Mental</h3>
+                <div class="cover-author">Olga González</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Salud Mental</span>
+              <h3 class="book-name">Una Vida Sin Salud Mental 1</h3>
+              <p class="book-author">Olga González</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 248 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <!-- REVERSO -->
+          <div class="card-back" style="--c1:#1a0a2e;--c2:#6a0dad;">
+            <div class="back-header">
+              <span class="back-tag">Salud Mental</span>
+              <h3 class="back-title">Una Vida Sin Salud Mental 1</h3>
+              <p class="back-author">Olga González</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Con una honestidad desarmante, Olga González describe en primera persona qué se siente cuando la mente deja de ser un aliado. A través de sus propias experiencias con la ansiedad, el agotamiento emocional y la presión social de "estar bien", la autora desmonta el mito de que la salud mental es un lujo o una debilidad. Un libro que abraza al lector desde la primera página y le dice: <em>no estás solo en esto</em>.
+            </p>
+            <div class="back-tags">
+              <span>#ansiedad</span><span>#autocuidado</span><span>#salud emocional</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 2 ── -->
+      <article class="book-card" data-category="salud-mental" data-delay="1">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#0d1b2a;--c2:#415a77;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🌑</div>
+                <div class="cover-num">Vol. 2</div>
+                <h3 class="cover-title">Una Vida Sin Salud Mental</h3>
+                <div class="cover-author">Olga González</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Salud Mental</span>
+              <h3 class="book-name">Una Vida Sin Salud Mental 2</h3>
+              <p class="book-author">Olga González</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 276 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#0d1b2a;--c2:#415a77;">
+            <div class="back-header">
+              <span class="back-tag">Salud Mental</span>
+              <h3 class="back-title">Una Vida Sin Salud Mental 2</h3>
+              <p class="back-author">Olga González</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              La segunda parte profundiza en los mecanismos invisibles que nos impiden pedir ayuda: el miedo al juicio, la vergüenza y la cultura del "aguanta". Olga acompaña al lector por caminos más oscuros — la depresión, los vínculos tóxicos, la identidad rota — pero siempre con una linterna en la mano. Un libro que no promete soluciones mágicas, sino algo más valioso: <em>comprensión real y compañía sincera</em>.
+            </p>
+            <div class="back-tags">
+              <span>#depresión</span><span>#vínculos</span><span>#recuperación</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 3 ── -->
+      <article class="book-card" data-category="amor" data-delay="2">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#2d0a0a;--c2:#c1440e;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🔄</div>
+                <div class="cover-num"></div>
+                <h3 class="cover-title">Uno Siempre Cambia al Amor</h3>
+                <div class="cover-author">Amalia Andrade</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Amor & Desamor</span>
+              <h3 class="book-name">Uno Siempre Cambia al Amor de su Vida</h3>
+              <p class="book-author">Amalia Andrade</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 220 págs.</span>
+                <span class="book-rating">★★★★☆</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#2d0a0a;--c2:#c1440e;">
+            <div class="back-header">
+              <span class="back-tag">Amor & Desamor</span>
+              <h3 class="back-title">Uno Siempre Cambia al Amor de su Vida</h3>
+              <p class="back-author">Amalia Andrade</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Con su estilo ilustrado, fresco y brutalmente honesto, Amalia Andrade explora una pregunta incómoda: ¿y si el amor de tu vida no fuera una persona, sino una versión de ti misma? A través de historias reales, humor inteligente y dibujos que te rompen el corazón, la autora colombiana habla sobre cómo dejamos ir personas que amamos para convertirnos en quienes necesitamos ser. <em>Un libro que te da permiso de elegirte.</em>
+            </p>
+            <div class="back-tags">
+              <span>#soltar</span><span>#identidad</span><span>#amor propio</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 4 ── -->
+      <article class="book-card" data-category="crecimiento" data-delay="3">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#0a2010;--c2:#2d6a4f;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">💬</div>
+                <div class="cover-num"></div>
+                <h3 class="cover-title">Déjame Contarte</h3>
+                <div class="cover-author">Olga González</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Crecimiento</span>
+              <h3 class="book-name">Déjame Contarte</h3>
+              <p class="book-author">Olga González</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 192 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#0a2010;--c2:#2d6a4f;">
+            <div class="back-header">
+              <span class="back-tag">Crecimiento</span>
+              <h3 class="back-title">Déjame Contarte</h3>
+              <p class="back-author">Olga González</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Una colección de relatos cortos donde Olga González teje momentos cotidianos — una conversación en el metro, un mensaje sin respuesta, una noche llorando sin saber por qué — y los convierte en espejos perfectos. No hay grandes dramas; hay pequeñas verdades que duelen más que cualquier tragedia. Es un libro que se lee en silencio y se cierra pensando: <em>"esto me pasó a mí y nunca supe cómo nombrarlo"</em>.
+            </p>
+            <div class="back-tags">
+              <span>#relatos</span><span>#cotidiano</span><span>#introspección</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 5 ── -->
+      <article class="book-card" data-category="amor" data-delay="4">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#1a0505;--c2:#8b0000;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🚫</div>
+                <div class="cover-num">Vol. 1</div>
+                <h3 class="cover-title">Basta de Amores de Mierda</h3>
+                <div class="cover-author">El Pela Romeo</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Amor & Desamor</span>
+              <h3 class="book-name">Basta de Amores de Mierda 1</h3>
+              <p class="book-author">El Pela Romeo — Gonzalo</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 184 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#1a0505;--c2:#8b0000;">
+            <div class="back-header">
+              <span class="back-tag">Amor & Desamor</span>
+              <h3 class="back-title">Basta de Amores de Mierda 1</h3>
+              <p class="back-author">El Pela Romeo — Gonzalo</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Sin rodeos y con una honestidad que incomoda, Gonzalo "El Pela Romeo" desmenuza todos esos patrones amorosos que sabemos que nos hacen daño pero seguimos repitiendo. Celos disfrazados de amor, control disfrazado de cuidado, inseguridad disfrazada de intensidad. El primer volumen de esta trilogía es un golpe de lucidez que te hace revisar tu historial de WhatsApp con otros ojos. <em>El libro que te hubiera ahorrado mucho dolor.</em>
+            </p>
+            <div class="back-tags">
+              <span>#patrones tóxicos</span><span>#despertar</span><span>#límites</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 6 ── -->
+      <article class="book-card" data-category="amor" data-delay="5">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#1a0810;--c2:#9b2335;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">💔</div>
+                <div class="cover-num">Vol. 2</div>
+                <h3 class="cover-title">Basta de Amores de Mierda</h3>
+                <div class="cover-author">El Pela Romeo</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Amor & Desamor</span>
+              <h3 class="book-name">Basta de Amores de Mierda 2</h3>
+              <p class="book-author">El Pela Romeo — Gonzalo</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 198 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#1a0810;--c2:#9b2335;">
+            <div class="back-header">
+              <span class="back-tag">Amor & Desamor</span>
+              <h3 class="back-title">Basta de Amores de Mierda 2</h3>
+              <p class="back-author">El Pela Romeo — Gonzalo</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              El segundo volumen va más a fondo: si el primero diagnosticó el problema, este empieza el tratamiento. El Pela Romeo explora por qué elegimos mal, qué heridas de infancia se disfrazan de "tipo" o "gusto", y cómo aprender a amar sin perder la cabeza ni el alma. Con el mismo tono directo y sin filtros que lo caracteriza, este libro es una hoja de ruta hacia relaciones más sanas. <em>Aprender a amarse bien es el trabajo más importante.</em>
+            </p>
+            <div class="back-tags">
+              <span>#sanar</span><span>#autoconocimiento</span><span>#relaciones sanas</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 7 ── -->
+      <article class="book-card" data-category="amor" data-delay="6">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#1a0d0d;--c2:#b5451b;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🔥</div>
+                <div class="cover-num">Vol. 3</div>
+                <h3 class="cover-title">Basta de Amores de Mierda</h3>
+                <div class="cover-author">El Pela Romeo</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Amor & Desamor</span>
+              <h3 class="book-name">Basta de Amores de Mierda 3</h3>
+              <p class="book-author">El Pela Romeo — Gonzalo</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 210 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#1a0d0d;--c2:#b5451b;">
+            <div class="back-header">
+              <span class="back-tag">Amor & Desamor</span>
+              <h3 class="back-title">Basta de Amores de Mierda 3</h3>
+              <p class="back-author">El Pela Romeo — Gonzalo</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              El cierre de la trilogía llega con una pregunta poderosa: ahora que ya sé lo que no quiero, ¿qué tipo de amor soy capaz de dar y recibir? El tercer volumen es el más íntimo y el más esperanzador. Gonzalo habla de construir desde cero, de reconocer el amor sano cuando llega, y de no confundir calma con aburrimiento. <em>El punto final que en realidad es un nuevo comienzo.</em>
+            </p>
+            <div class="back-tags">
+              <span>#nuevo comienzo</span><span>#amor sano</span><span>#construcción</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 8 ── -->
+      <article class="book-card" data-category="crecimiento" data-delay="7">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#0a1520;--c2:#e9a825;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🌅</div>
+                <div class="cover-num"></div>
+                <h3 class="cover-title">Nos Quedarán Más Atardeceres</h3>
+                <div class="cover-author">Manu Erena</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Crecimiento</span>
+              <h3 class="book-name">Nos Quedarán Más Atardeceres</h3>
+              <p class="book-author">Manu Erena</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 168 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#0a1520;--c2:#e9a825;">
+            <div class="back-header">
+              <span class="back-tag">Crecimiento</span>
+              <h3 class="back-title">Nos Quedarán Más Atardeceres</h3>
+              <p class="back-author">Manu Erena</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Manu Erena escribe como quien sobrevivió algo y salió del otro lado con más luz. Este libro es un recordatorio poético de que las pérdidas — de personas, de etapas, de versiones de uno mismo — no son el final del camino. Cada capítulo es un atardecer distinto: algunos tristes, otros violetas, todos hermosos. Una obra que se lee despacio, con café, y se regala a quien más lo necesita. <em>Hay belleza esperando al otro lado.</em>
+            </p>
+            <div class="back-tags">
+              <span>#duelo</span><span>#esperanza</span><span>#poesía en prosa</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 9 ── -->
+      <article class="book-card" data-category="amor" data-delay="8">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#15051a;--c2:#7b2d8b;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">💜</div>
+                <div class="cover-num"></div>
+                <h3 class="cover-title">Consecuencias de Decir Te Quiero</h3>
+                <div class="cover-author">Manu Erena</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Amor & Desamor</span>
+              <h3 class="book-name">Consecuencias de Decir Te Quiero</h3>
+              <p class="book-author">Manu Erena</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 176 págs.</span>
+                <span class="book-rating">★★★★☆</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#15051a;--c2:#7b2d8b;">
+            <div class="back-header">
+              <span class="back-tag">Amor & Desamor</span>
+              <h3 class="back-title">Consecuencias de Decir Te Quiero</h3>
+              <p class="back-author">Manu Erena</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              ¿Qué pasa exactamente después de decir esas tres palabras? Manu Erena explora con sensibilidad y valentía las consecuencias reales de abrir el corazón: la vulnerabilidad, el miedo al rechazo, la euforia, la decepción, y la extraña paz de haber sido honesto aunque duela. Un libro sobre el coraje de sentir en voz alta en un mundo que premia la indiferencia. <em>Decir te quiero siempre cambia algo.</em>
+            </p>
+            <div class="back-tags">
+              <span>#vulnerabilidad</span><span>#confesión</span><span>#valentía</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 10 ── -->
+      <article class="book-card" data-category="amor" data-delay="9">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#0a0a1a;--c2:#3d5a80;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🌊</div>
+                <div class="cover-num"></div>
+                <h3 class="cover-title">El Desamor que Jamás Viví</h3>
+                <div class="cover-author">Olga González</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Amor & Desamor</span>
+              <h3 class="book-name">El Desamor que Jamás Viví</h3>
+              <p class="book-author">Olga González</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 204 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#0a0a1a;--c2:#3d5a80;">
+            <div class="back-header">
+              <span class="back-tag">Amor & Desamor</span>
+              <h3 class="back-title">El Desamor que Jamás Viví</h3>
+              <p class="back-author">Olga González</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Una de las propuestas más originales de Olga González: hablar de un desamor que nunca ocurrió. El duelo por lo que pudo ser y no fue. Las relaciones que no llegaron a empezar, las conversaciones que quedaron sin respuesta, los "y si" que se instalan en la mente y duelen igual que cualquier ruptura real. Un libro que valida ese dolor invisible que nadie reconoce pero casi todos hemos sentido. <em>El duelo también existe cuando no hubo historia.</em>
+            </p>
+            <div class="back-tags">
+              <span>#duelo imaginado</span><span>#posibilidades</span><span>#cierre</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 11 ── -->
+      <article class="book-card" data-category="amor" data-delay="10">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#1a1005;--c2:#c77d2b;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">⭐</div>
+                <div class="cover-num"></div>
+                <h3 class="cover-title">Eternamente Nosotros</h3>
+                <div class="cover-author">Jairo Guerrero</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Amor & Desamor</span>
+              <h3 class="book-name">Eternamente Nosotros</h3>
+              <p class="book-author">Jairo Guerrero</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 232 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#1a1005;--c2:#c77d2b;">
+            <div class="back-header">
+              <span class="back-tag">Amor & Desamor</span>
+              <h3 class="back-title">Eternamente Nosotros</h3>
+              <p class="back-author">Jairo Guerrero</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Jairo Guerrero escribe sobre el tipo de amor que no caduca. No habla de happy endings ni de romances perfectos, sino de esas personas que te marcan de por vida aunque ya no estén: los que te enseñaron a querer, los que te rompieron de la forma correcta, los que siguen presentes en cada canción, cada olor, cada lugar. Un himno hermoso y melancólico a la permanencia de quien amamos. <em>Algunos amores no se van, solo cambian de forma.</em>
+            </p>
+            <div class="back-tags">
+              <span>#memoria</span><span>#amor eterno</span><span>#nostalgia</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── LIBRO 12 ── -->
+      <article class="book-card" data-category="crecimiento" data-delay="11">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="book-cover" style="--c1:#1a0505;--c2:#7a1c1c;">
+              <div class="cover-texture"></div>
+              <div class="book-spine"></div>
+              <div class="cover-content">
+                <div class="cover-icon">🩹</div>
+                <div class="cover-num"></div>
+                <h3 class="cover-title">Cicatrices que Aún Duelen</h3>
+                <div class="cover-author">Alba González</div>
+              </div>
+              <div class="flip-badge">Toca para leer</div>
+            </div>
+            <div class="book-info">
+              <span class="book-tag">Crecimiento</span>
+              <h3 class="book-name">Cicatrices que Aún Duelen</h3>
+              <p class="book-author">Alba González</p>
+              <div class="book-meta">
+                <span class="book-pages">📄 188 págs.</span>
+                <span class="book-rating">★★★★★</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-back" style="--c1:#1a0505;--c2:#7a1c1c;">
+            <div class="back-header">
+              <span class="back-tag">Crecimiento</span>
+              <h3 class="back-title">Cicatrices que Aún Duelen</h3>
+              <p class="back-author">Alba González</p>
+            </div>
+            <div class="back-divider"></div>
+            <p class="back-summary">
+              Alba González habla de lo que nadie quiere admitir: que hay heridas que no cierran del todo, y que eso no significa que estés rota. Con una escritura cercana y valiente, explora las marcas que dejan las pérdidas, los abusos, las traiciones y los duelos no procesados. Pero sobre todo, habla de aprender a vivir con esas cicatrices sin que definan quién eres. <em>Una cicatriz es la prueba de que sobreviviste.</em>
+            </p>
+            <div class="back-tags">
+              <span>#trauma</span><span>#resiliencia</span><span>#sanar</span>
+            </div>
+            <button class="back-close">← Volver al libro</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- AUTORES -->
+  <section class="autores" id="autores">
+    <div class="section-header">
+      <div class="section-tag">— Voces que importan —</div>
+      <h2 class="section-title">Los Autores</h2>
+      <p class="section-desc">Personas que escriben desde las entrañas</p>
+    </div>
+    <div class="authors-grid">
+      <div class="author-card">
+        <div class="author-avatar">OG</div>
+        <h3 class="author-name">Olga González</h3>
+        <p class="author-desc">Escritora de cabecera para quienes navegan en silencio. Sus palabras llegan a los rincones que nadie más se atreve a iluminar.</p>
+        <div class="author-books">3 libros en colección</div>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar" style="--av:#c1440e;">AA</div>
+        <h3 class="author-name">Amalia Andrade</h3>
+        <p class="author-desc">Colombiana que escribe sobre amor con la honestidad de quien ya aprendió a la mala. Sus libros son terapia con buena ortografía.</p>
+        <div class="author-books">1 libro en colección</div>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar" style="--av:#8b0000;">PR</div>
+        <h3 class="author-name">El Pela Romeo</h3>
+        <p class="author-desc">Gonzalo, el hombre que dice en voz alta lo que todos piensan sobre el amor. Directo, real, necesario. Su trilogía es un golpe de realidad.</p>
+        <div class="author-books">3 libros en colección</div>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar" style="--av:#e9a825;">ME</div>
+        <h3 class="author-name">Manu Erena</h3>
+        <p class="author-desc">Poeta del cotidiano. Encuentra belleza donde otros solo ven pérdida. Sus libros son como atardeceres: breves pero absolutamente necesarios.</p>
+        <div class="author-books">2 libros en colección</div>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar" style="--av:#c77d2b;">JG</div>
+        <h3 class="author-name">Jairo Guerrero</h3>
+        <p class="author-desc">Escribe sobre lo eterno con palabras simples. Jairo tiene el don de nombrar exactamente lo que sientes pero no sabías cómo expresar.</p>
+        <div class="author-books">1 libro en colección</div>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar" style="--av:#7a1c1c;">AG</div>
+        <h3 class="author-name">Alba González</h3>
+        <p class="author-desc">Valiente en cada línea. Alba escribe sobre las marcas que dejamos y que nos dejan. Una voz nueva y absolutamente necesaria.</p>
+        <div class="author-books">1 libro en colección</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLECCIONES -->
+  <section class="colecciones" id="colecciones">
+    <div class="section-header">
+      <div class="section-tag">— Organizado por temáticas —</div>
+      <h2 class="section-title">Colecciones</h2>
+      <p class="section-desc">Encuentra el libro perfecto según lo que necesitas hoy</p>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card collection-mental">
+        <div class="col-icon">🧠</div>
+        <h3 class="col-title">Salud Mental</h3>
+        <p class="col-desc">Para quienes quieren entender su mente y dejar de pelear con ella. Libros que normalizan lo que nadie habla.</p>
+        <div class="col-count">2 títulos</div>
+        <div class="col-authors">Olga González</div>
+      </div>
+      <div class="collection-card collection-amor">
+        <div class="col-icon">💔</div>
+        <h3 class="col-title">Amor & Desamor</h3>
+        <p class="col-desc">Porque el corazón también necesita palabras que lo entiendan. Libros que duelen bonito y sanan mejor.</p>
+        <div class="col-count">7 títulos</div>
+        <div class="col-authors">Amalia Andrade · El Pela Romeo · Manu Erena · Olga González · Jairo Guerrero</div>
+      </div>
+      <div class="collection-card collection-crecimiento">
+        <div class="col-icon">🌱</div>
+        <h3 class="col-title">Crecimiento</h3>
+        <p class="col-desc">Historias de transformación. Para los que están en el proceso, aunque aún no sepan hacia dónde van exactamente.</p>
+        <div class="col-count">3 títulos</div>
+        <div class="col-authors">Olga González · Manu Erena · Alba González</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="quote-bg"></div>
+    <blockquote class="big-quote">
+      <span class="quote-mark">"</span>
+      Los libros son los espejos del alma.<br /><em>Leer es encontrarse.</em>
+      <span class="quote-mark">"</span>
+    </blockquote>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">📖 Librería del Alma</div>
+    <p class="footer-tagline">Palabras que tocan. Libros que sanan.</p>
+    <div class="footer-divider">✦ ✦ ✦</div>
+    <p class="footer-copy">© 2026 Librería del Alma — Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
